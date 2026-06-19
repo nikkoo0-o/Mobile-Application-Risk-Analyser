@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - Mobile App Risk Analyzer</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="logo">
+          <svg
+            class="shield-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M12 2L3 6V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V6L12 2Z"
+              fill="#4A90E2"
+              stroke="#4A90E2"
+              stroke-width="2"
+            />
+            <path
+              d="M9 12L11 14L15 10"
+              stroke="white"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <h1>App Safety Checker</h1>
+        </div>
+        <nav>
+          <a href="/" class="nav-link">Home</a>
+          <a href="/about" class="nav-link active">About</a>
+        </nav>
+      </header>
+
+      <!-- About Content -->
+      <section class="about-section">
+        <div class="about-card">
+          <h2>About This Tool</h2>
+          <p class="about-intro">
+            Mobile App Risk Analyzer is a web-based tool designed to help you
+            make informed decisions about the apps you install on your Android
+            device.
+          </p>
+
+          <div class="about-content">
+            <div class="feature-block">
+              <h3>🎯 Our Mission</h3>
+              <p>
+                To empower users with the knowledge they need to protect their
+                privacy and security. We believe everyone should understand what
+                permissions an app requests and whether those permissions are
+                reasonable.
+              </p>
+            </div>
+
+            <div class="feature-block">
+              <h3>🔍 How It Works</h3>
+              <ol>
+                <li>
+                  <strong>Upload:</strong> You upload an Android APK file to our
+                  secure system
+                </li>
+                <li>
+                  <strong>Analyze:</strong> We extract and examine the
+                  permissions the app requests
+                </li>
+                <li>
+                  <strong>Classify:</strong> Our algorithm categorizes
+                  permissions into risk levels
+                </li>
+                <li>
+                  <strong>Report:</strong> You receive a clear,
+                  easy-to-understand safety report
+                </li>
+              </ol>
+            </div>
+
+            <div class="feature-block">
+              <h3>📊 Dataset & Machine Learning</h3>
+              <p>
+                This tool uses a machine learning model trained on the
+                <strong>CICAndMal2017</strong> dataset, which contains thousands
+                of benign and malicious Android applications (Adware, Scareware,
+                SMSmalware and benign apps).
+              </p>
+              <ul>
+                <li>
+                  <strong>Features:</strong> requested permissions only (no
+                  runtime behaviour)
+                </li>
+                <li>
+                  <strong>Model:</strong> lightweight logistic regression
+                  implemented in Python/NumPy
+                </li>
+                <li>
+                  <strong>Goal:</strong> estimate how likely an app is malicious
+                  based on its permission pattern
+                </li>
+              </ul>
+            </div>
+
+            <div class="feature-block">
+              <h3>🛡️ Risk Categories</h3>
+              <div class="risk-categories">
+                <div class="category-box low">
+                  <h4>Low Risk</h4>
+                  <p>
+                    Apps that only request essential permissions needed for
+                    their core functionality.
+                    <br />
+                    <em>Example: a maps app requesting location access.</em>
+                  </p>
+                </div>
+                <div class="category-box medium">
+                  <h4>Medium Risk</h4>
+                  <p>
+                    Apps requesting some additional permissions that may not be
+                    strictly necessary.
+                    <br />
+                    <em
+                      >Example: a simple flashlight app requesting microphone
+                      access.</em
+                    >
+                  </p>
+                </div>
+                <div class="category-box high">
+                  <h4>High Risk</h4>
+                  <p>
+                    Apps requesting multiple sensitive permissions that could
+                    pose security or privacy risks.
+                    <br />
+                    <em
+                      >Example: a puzzle game requesting SMS, contacts, and
+                      precise location.</em
+                    >
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="feature-block">
+              <h3>🔐 Your Privacy</h3>
+              <p>
+                We take your privacy seriously. All APK files are analyzed
+                temporarily and deleted immediately after analysis. We do not
+                store your files or personal information.
+              </p>
+            </div>
+
+            <div class="feature-block">
+              <h3>⚠️ Important Notes</h3>
+              <ul>
+                <li>
+                  This tool analyzes requested permissions only - it does not
+                  detect all types of malware
+                </li>
+                <li>
+                  Always download apps from trusted sources like Google Play
+                  Store
+                </li>
+                <li>A low-risk rating doesn't guarantee an app is 100% safe</li>
+                <li>Use this tool as one part of your security practices</li>
+              </ul>
+            </div>
+
+            <div class="feature-block">
+              <h3>📖 Learn to Read App Permissions</h3>
+              <ul>
+                <li>
+                  Be cautious if simple apps (flashlights, wallpapers, games)
+                  ask for SMS, contacts or microphone access.
+                </li>
+                <li>
+                  Location access is reasonable for maps or ride-hailing apps,
+                  but unusual for many other categories.
+                </li>
+                <li>
+                  Always combine this tool's risk rating with your own judgement
+                  and app reviews.
+                </li>
+              </ul>
+            </div>
+
+            <div class="feature-block">
+              <h3>🎓 Academic Project</h3>
+              <p>
+                This tool was developed as a Final Year Project to demonstrate
+                how static analysis and machine learning can be applied to
+                mobile security. It serves both as a practical tool for users
+                and an educational resource for cybersecurity students.
+              </p>
+            </div>
+          </div>
+
+          <div class="back-home">
+            <a href="/" class="back-btn">← Back to Home</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>© 2025 Mobile App Risk Analyzer. Built to keep you safe.</p>
+        <p class="footer-note">
+          Always download apps from trusted sources like Google Play Store
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

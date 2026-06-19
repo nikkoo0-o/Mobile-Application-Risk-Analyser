@@ -1,0 +1,135 @@
+Mobile Application Risk Analyzer - Simple Explanation
+===================================================
+
+1. What this system does
+------------------------
+- This is a website where you can upload an Android APK file.
+- The system checks what permissions the app is asking for
+  (for example: Internet, SMS, Contacts, Location).
+- Based on those permissions, it uses machine learning to
+  estimate how risky the app is: Low, Medium, or High risk.
+
+2. How it works (step by step)
+------------------------------
+1) User upload:
+   - You open the website and click "Choose File".
+   - You select an APK file from your computer and click
+     "Analyze App Safety".
+
+2) Read the APK:
+   - On the server, Python code opens the APK file.
+   - It uses a library called "androguard" to read the
+     AndroidManifest.xml inside the APK.
+   - From this manifest, the system extracts a list of
+     all requested permissions.
+
+3) Convert permissions to numbers:
+   - Earlier, we collected many benign and malicious apps
+     from the CICAndMal2017 dataset.
+   - For those apps we built a big list of possible
+     permissions (features).
+   - For the new app, the system creates a vector of 0/1:
+       1 = this permission is requested by the app
+       0 = this permission is not requested.
+
+4) Machine learning decision:
+   - A simple logistic regression model (machine learning)
+     was trained before using the CICAndMal2017 apps.
+   - The model receives the 0/1 vector for the new app
+     and outputs a probability that the app is malicious.
+   - Example: 0.15 (15%), 0.55 (55%), 0.90 (90%), etc.
+
+5) Risk level for user:
+   - The probability is converted into risk levels:
+       Low    : 0–39%
+       Medium : 40–69%
+       High   : 70–100%
+   - The website shows:
+       * Risk level (Low / Medium / High)
+       * Risk score (0–100)
+       * ML model malicious probability (%)
+       * App info (name, package, version, permission count)
+       * List of dangerous/moderate/safe permissions
+       * Simple recommendations for the user.
+   - After finishing the analysis, the uploaded APK file
+     is deleted from the server.
+
+3. Tools and technologies used
+------------------------------
+- Programming language: Python (backend logic, machine learning)
+- Web framework: Flask (Python micro web framework)
+- Frontend: HTML, CSS, JavaScript
+- APK analysis library: androguard (to read Android APK and manifest)
+- Machine learning & data handling:
+  - NumPy (numerical computing)
+  - joblib (save/load trained model)
+
+4. Main code files
+------------------
+- app.py
+  - Flask web application.
+  - Provides the "/" route (main page) and "/analyze" API.
+  - Receives the uploaded APK, calls the analyzer and
+    risk classifier, sends JSON result back to the browser.
+
+- apk_analyzer.py
+  - Class: APKAnalyzer
+  - Uses androguard to open the APK and read
+    AndroidManifest.xml.
+  - Extracts:
+      * package name
+      * app name
+      * version
+      * list of requested permissions
+
+- risk_classifier.py
+  - Class: RiskClassifier
+  - On startup, tries to load the trained ML model from
+    "models/permission_risk_model.joblib" and the list of
+    permission features from "models/permission_features.json".
+  - For each analysis request, it:
+      * builds the 0/1 feature vector from permissions
+      * calls model.predict_proba() to get malicious
+        probability
+      * converts probability into Low/Medium/High risk
+      * builds a detailed report for the frontend
+
+- build_permissions_dataset.py
+  - Scans your CICAndMal2017 APK folders (Benign_2015,
+    Adware, Scareware, SMSmalware).
+  - For each APK, uses APKAnalyzer to get permissions.
+  - Builds a CSV file:
+      data/cicandmal2017_permissions.csv
+    with columns: label (0 = benign, 1 = malicious)
+    and many permission columns (0/1 values).
+
+- train_model.py
+  - Reads the CSV created by build_permissions_dataset.py.
+  - Uses NumPy to train a logistic regression model
+    (no scikit-learn, so it works on Python 3.13).
+  - Saves the trained model and permission feature list
+    into the models/ folder.
+
+- evaluate_model.py
+  - Loads the trained model and the same CSV.
+  - Splits the data into train/test.
+  - Prints test accuracy, precision and recall.
+  - Used for reporting/validation (to show the model
+    performance in your FYP report).
+
+5. How everything connects
+--------------------------
+- CICAndMal2017 dataset (APK files) →
+  build_permissions_dataset.py →
+  data/cicandmal2017_permissions.csv →
+  train_model.py →
+  models/permission_risk_model.joblib + permission_features.json →
+  app.py + risk_classifier.py →
+  web UI for user (index.html, about.html, script.js, style.css).
+
+In short:
+- The system learns from many known good/bad apps.
+- Then, for any new APK you upload, it checks the
+  permissions, compares the pattern to what it learned,
+  and shows you how risky the app looks in a simple web
+  interface.
